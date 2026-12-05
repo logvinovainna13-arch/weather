@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather1/data/ui/create_todo/create_todo_page.dart';
 import 'package:weather1/data/ui/todo/bloc/todo_bloc.dart';
 
 class TodoPage extends StatefulWidget {
@@ -20,6 +21,14 @@ class _TodoPageState extends State<TodoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => CreateTodoPage()),
+          );
+        },
+      ),
       body: Center(
         child: BlocBuilder<TodoBloc, TodoState>(
           bloc: _todoBloc,
@@ -35,9 +44,17 @@ class _TodoPageState extends State<TodoPage> {
                 separatorBuilder: (context, index) => const Divider(),
                 itemCount: state.list.length,
                 itemBuilder: (context, index) {
-                  return Text(
-                    state.list[index].todo,
-                    style: const TextStyle(fontSize: 30),
+                  final item = state.list[index];
+                  return InkWell(
+                    onLongPress: () {
+                      if (item.id != null) {
+                        _todoBloc.add(DeleteTodoEvent(id: item.id!));
+                      }
+                    },
+                    child: Text(
+                      item.todo,
+                      style: const TextStyle(fontSize: 30),
+                    ),
                   );
                 },
               );

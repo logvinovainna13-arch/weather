@@ -1,22 +1,22 @@
 class TodoModel {
-  final int id;
+  final int? id;
   final String todo;
   final bool completed;
-  final int userId;
+  final String userId;
 
   TodoModel({
-    required this.id,
+    this.id,
     required this.todo,
     required this.completed,
-    required this.userId
+    required this.userId,
   });
 
-  factory TodoModel.fromJson(Map<String, dynamic> json){
+  factory TodoModel.fromJson(Map<String, dynamic> json) {
     return TodoModel(
-        id: json ['id'],
-        todo: json ['todo'],
-        completed: json['completed'],
-        userId: json['userId'],
+      id: json['id'],
+      todo: json['todo'],
+      completed: json['completed'],
+      userId: json['userId'].toString(),
     );
   }
 }
